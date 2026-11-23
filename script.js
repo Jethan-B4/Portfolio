@@ -13,7 +13,7 @@ const PROJECTS = [
       "A web-based system built for the Department of Agrarian Reform–Camarines Sur 1 during practicum. Role-based access, real-time process monitoring, and automated file generation replace a paper-heavy procurement workflow. Built as front-end and database admin on a team of Computer Science and Information Systems students.",
     tags: ["React", "TypeScript", "Database Admin", "Government / Civic Tech"],
     links: [
-      { label: "Web repo ↗", url: "https://github.com/Jethan-B4/DAR-PMAS-Web" },
+      { label: "Web repo ↗", url: "https://github.com/Senn-9/DAR-Latest" },
       { label: "Mobile repo ↗", url: "https://github.com/Jethan-B4/DAR-PMAS-Mobile" }
     ]
   },
@@ -36,7 +36,17 @@ const PROJECTS = [
     links: [
       { label: "Project Repo ↗", url: "https://github.com/Jethan-B4/Next.js-Project" }
     ]
-  }
+  },
+  {
+    status: "In development, 2026",
+    title: "Sirum: Offline-First Reader App",
+    description:
+      "An offline-first mobile e-reader for EPUB, TXT, and PDF files built with React Native (Expo) and a local-first SQLite architecture. Keeps book files strictly on-device while synchronizing reading progress, bookmarks, highlights, notes, and settings across devices via Supabase. Features deterministic pure-JS EPUB parsing, windowed chunk virtualization for large books, customizable reading styles, and resilient Android SAF file importing.",
+    tags: ["React Native", "Expo", "TypeScript", "SQLite", "Supabase", "Offline-First"],
+    links: [
+      { label: "Project Repo ↗", url: "https://github.com/Jethan-B4/Project-Sirum" }
+    ]
+  },
 ];
 
 const SKILLS = [
@@ -66,15 +76,15 @@ const CERTS = [
     certId: "IP10-0044",
     description:
       'Information Technology Professionals Examination Council (hereinafter called "ITPEC") is the organization for a common IT examination in Asian countries, ITPEC Examination. It was formed on November 2005 to co-ordinate all efforts of the member countries for ITPEC Examination in cooperation with IPA, Japan. ITPEC includes members from 6 countries (Philippines, Thailand, Vietnam, Myanmar, Mongolia, and Bangladesh).',
-    link: "https://www.itpec.org/statsandresults/all-passers-information/Philippines/2025S_IP.pdf" 
-  },  {
+    link: "https://www.itpec.org/statsandresults/all-passers-information/Philippines/2025S_IP.pdf"
+  }, {
     title: "Introduction to Cybersecurity",
     provider: "Cisco",
     issued: "September 2026",
     certId: "e222ede1-5359-421f-9026-f3ac039925ab",
     description:
       "Cisco verifies the earner of this badge successfully completed the Introduction to Cybersecurity course. The holder of this student-level credential has introductory knowledge of cybersecurity, including the global implications of cyber threats on industries, and why cybersecurity is a growing profession. They understand vulnerabilities and threat detection and defense. They also have insight into opportunities available with pursuing cybersecurity certifications.",
-    link: "https://www.credly.com/badges/e222ede1-5359-421f-9026-f3ac039925ab/public_url" 
+    link: "https://www.credly.com/badges/e222ede1-5359-421f-9026-f3ac039925ab/public_url"
   }, {
     title: "Networking Basics",
     provider: "Cisco",
@@ -82,7 +92,7 @@ const CERTS = [
     certId: "37ab5164-da3c-402b-9907-288665de1837",
     description:
       "Cisco verifies the earner of this badge successfully completed the Networking Basics course and achieved this student level credential. Earner has knowledge of the types of networks, how they work, how devices send and receive data, the types of network cabling, how IP addresses find information on the Internet, how transport and applications operate, and has practiced building a home wireless network. Participated in up to 13 Cisco Packet Tracer activities.",
-    link: "https://www.credly.com/badges/37ab5164-da3c-402b-9907-288665de1837/public_url" 
+    link: "https://www.credly.com/badges/37ab5164-da3c-402b-9907-288665de1837/public_url"
   },
   {
     title: "Introduction to Cybersecurity 1",
@@ -91,7 +101,7 @@ const CERTS = [
     certId: "ad71faa4-9b90-4ed1-9ffb-12efa82e01f5",
     description:
       "Cyber security is the application of technologies, processes, and controls to protect systems, networks, programs, devices, and data. It aims to reduce the risk of cyber attacks and protect against the unauthorised exploitation of systems, networks, and technologies.",
-    link: "https://www.credly.com/badges/ad71faa4-9b90-4ed1-9ffb-12efa82e01f5/public_url" 
+    link: "https://www.credly.com/badges/ad71faa4-9b90-4ed1-9ffb-12efa82e01f5/public_url"
   },
   {
     title: "Next.js App Router Fundamentals",
@@ -99,7 +109,7 @@ const CERTS = [
     issued: "September 2026",
     description:
       "A hands-on course by Vercel that teaches the fundamentals of Next.js by building a full-stack financial dashboard app. It covers the App Router, React Server Components, styling (CSS Modules, Tailwind), routing and navigation, data fetching with Server Components, PostgreSQL integration, static vs. dynamic rendering, streaming, search and pagination, mutations with Server Actions, error handling, accessibility, and authentication, finishing with deployment to Vercel.",
-    link: "https://nextjs.org/learn/certificate?course=dashboard-app&user=169321&certId=dashboard-app-169321-1789282799769" 
+    link: "https://nextjs.org/learn/certificate?course=dashboard-app&user=169321&certId=dashboard-app-169321-1789282799769"
   }
 ];
 
@@ -171,12 +181,11 @@ function renderSkills() {
 
         const actions = `
           <div class="cert-actions">
-            ${
-              hasDescription
-                ? `<button type="button" class="cert-toggle" data-target="${descId}" aria-expanded="false">Show description</button>
+            ${hasDescription
+            ? `<button type="button" class="cert-toggle" data-target="${descId}" aria-expanded="false">Show description</button>
                    <span class="cert-actions-sep">&middot;</span>`
-                : ""
-            }
+            : ""
+          }
             <a class="cert-link" href="${cert.link || "#"}" target="_blank" rel="noopener">View certification link</a>
           </div>`;
 
