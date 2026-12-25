@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" font-family="Arial, sans-serif">
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1">
+      <stop stop-color="#d6ddff"/><stop offset="1" stop-color="#92a1ed"/>
+    </linearGradient>
+    <linearGradient id="balance" x2="1" y2=".5">
+      <stop stop-color="#3933ad"/><stop offset="1" stop-color="#6960dc"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="7" dy="14" stdDeviation="19" flood-color="#20205d" flood-opacity=".28"/>
+    </filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1000v500H0z"/>
+  <g stroke="white" fill="none" opacity=".4" stroke-width="2">
+    <circle cx="950" cy="63" r="300"/><circle cx="950" cy="63" r="280"/>
+    <circle cx="50" cy="466" r="300"/><circle cx="50" cy="466" r="280"/>
+  </g>
+  <g transform="rotate(-6 430 250)">
+    <rect x="105" y="67" width="535" height="348" rx="25" fill="#fff" filter="url(#shadow)"/>
+    <text x="142" y="126" font-size="29" font-weight="bold" fill="#25224a">Recent revenue</text>
+    <g stroke="#e9eafa" stroke-width="2" stroke-dasharray="6 5">
+      <path d="M141 168h467M141 218h467M141 268h467M141 318h467M141 368h467"/>
+    </g>
+    <path d="M157 368v-73m40 73v-138m40 138v-106m40 106v-146m40 146v-114m40 114v-165m40 165v-133m40 133v-170m40 170v-149m40 149V162m40 206V185m40 183V154" stroke="#9eaffc" stroke-width="26"/>
+    <path d="M157 368v-40m40 40v-81m40 81v-66m40 66v-98m40 98v-49m40 49v-112m40 112v-90m40 90v-101m40 101v-98m40 98v-115m40 115v-87m40 87v-118" stroke="#594ece" stroke-width="26"/>
+  </g>
+  <g transform="rotate(7 710 285)" fill="white">
+    <rect x="511" y="166" width="390" height="235" rx="24" fill="url(#balance)" filter="url(#shadow)"/>
+    <text x="545" y="218" font-size="20">Total collected</text>
+    <text x="541" y="275" font-size="49" font-weight="bold">$24,680</text>
+    <path d="M547 356 586 336 623 343 672 313 716 331 783 295 811 299 867 267" stroke="#baf7de" stroke-width="5" stroke-linejoin="round" fill="none"/>
+    <circle cx="867" cy="267" r="7" fill="#baf7de"/>
+    <path d="M833 220l25-25m-24 0h24v24" stroke="white" stroke-width="3" fill="none"/>
+  </g>
+</svg>

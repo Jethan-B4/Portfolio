@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" font-family="Georgia, serif" fill="#422c20">
+  <defs>
+    <linearGradient id="paper" x2="1" y2="1">
+      <stop stop-color="#fae7c7"/><stop offset="1" stop-color="#d8996c"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="170%" height="170%">
+      <feDropShadow dx="12" dy="16" stdDeviation="18" flood-color="#6c361d" flood-opacity=".42"/>
+    </filter>
+    <g id="device">
+      <rect width="285" height="578" rx="42" stroke="#706960" stroke-width="3" fill="#1d1a1a" filter="url(#shadow)"/>
+      <rect x="10" y="10" width="265" height="558" rx="33" fill="#fff9ee"/>
+      <circle cx="142" cy="23" r="6"/>
+    </g>
+  </defs>
+  <path fill="url(#paper)" d="M0 0h1000v500H0z"/>
+  <path fill="#fff4e1" opacity=".35" d="M0 386Q190 402 280 512H0ZM630 0Q908 100 1000 320V0Z"/>
+  <g transform="translate(164 104) rotate(-9)">
+    <use href="#device"/>
+    <text x="30" y="91" font-size="39" letter-spacing="-1">Sirum</text>
+    <g stroke="#492c22" stroke-width="2.5" fill="none">
+      <circle cx="232" cy="75" r="9"/><path d="M239 82l9 9"/>
+    </g>
+    <text x="31" y="141" font-family="Arial" font-size="15" font-weight="bold">Continue reading</text>
+    <rect x="29" y="158" width="226" height="121" rx="11" fill="#efe3cc"/>
+    <path d="M42 173h61v92H42z" fill="#813923"/>
+    <path d="M46 177h53v84H46z" stroke="#eab774" fill="none"/>
+    <g fill="#fff4dc" text-anchor="middle" font-size="10">
+      <text y="203" x="72">Pride</text><text y="215" x="72">&amp;</text><text y="229" x="72">Prejudice</text>
+    </g>
+    <text x="115" y="198" font-size="14" font-weight="bold">Pride &amp; Prejudice</text>
+    <text x="115" y="218" font-size="12">Jane Austen</text>
+    <path d="M116 244h120" stroke="#d4bea2" stroke-width="4"/><path d="M116 244h68" stroke="#984a32" stroke-width="4"/>
+    <text x="31" y="320" font-size="15" font-weight="bold" font-family="Arial">My library</text>
+    <path fill="#2c574e" d="M30 339h103v156H30z"/>
+    <path fill="#b46434" d="M150 339h103v156H150z"/>
+    <g fill="#fff7d4" text-anchor="middle" font-size="17">
+      <text y="372" x="82">Walden</text><text y="372" x="201">The Odyssey</text>
+      <circle cx="82" cy="420" r="18"/><circle cx="201" cy="420" r="18"/>
+    </g>
+  </g>
+  <g transform="translate(555 35) rotate(8)">
+    <use href="#device"/>
+    <text x="31" y="74" font-size="22">‹</text>
+    <text x="220" y="74" font-size="19">Aa</text>
+    <text x="142" y="73" text-anchor="middle" font-size="13" font-style="italic">Pride and Prejudice</text>
+    <text x="142" y="149" text-anchor="middle" font-size="26">Chapter I</text>
+    <path d="M123 173h39" stroke="#c4a888" stroke-width="2"/>
+    <path fill="#ffdf93" d="M31 231h220v21H31z"/>
+    <g font-size="16">
+      <text x="32" y="220">It is a truth universally</text>
+      <text x="32" y="247">acknowledged, that a single</text>
+      <text x="32" y="274">man in possession of a good</text>
+      <text x="32" y="301">fortune, must be in want of a</text>
+      <text x="32" y="328">wife.</text>
+      <text x="32" y="370">However little known the</text>
+      <text x="32" y="397">feelings or views of such a</text>
+      <text x="32" y="424">man may be on his first</text>
+      <text x="32" y="451">entering a neighbourhood,</text>
+    </g>
+  </g>
+</svg>

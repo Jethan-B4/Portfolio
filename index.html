@@ -1,363 +1,208 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <!--
-    Sets the light/dark theme BEFORE the stylesheets paint, so there's no
-    flash of the wrong theme. Priority: a saved choice from the switch
-    (localStorage) > the device's own light/dark setting. Kept inline and
-    tiny on purpose — this has to run synchronously, before <link> below.
-  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem("theme");
-        var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        document.documentElement.setAttribute("data-theme", theme);
-      } catch (e) {
-        /* localStorage/matchMedia unavailable — styles.css still falls back
-           to @media (prefers-color-scheme) on its own */
-      }
-    })();
+    // Apply the preferred theme before the first paint.
+    let theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    try { theme = localStorage.getItem("theme") || theme; } catch {}
+    document.documentElement.dataset.theme = theme;
   </script>
-
   <title>Jethan Benedict Barcenas — Information Systems Developer</title>
   <meta name="description"
     content="Portfolio of Jethan Benedict M. Barcenas, an Information Systems developer building civic and cultural software from Camarines Sur, Philippines." />
-
-  <!-- Fonts: Fraunces (display), Inter (body), JetBrains Mono (labels/data) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-    rel="stylesheet">
-  <link rel="icon" href="public/favicon_portfolio_jb.png" type="image/png" />
-
-  <link rel="stylesheet" href="styles/styles.css" />
-  <link rel="stylesheet" href="styles/modal-styles.css" />
+  <link rel="icon" href="public/images/favicon-64.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="styles/styles.css">
+  <link rel="stylesheet" href="styles/modal-styles.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
+  <svg width="0" height="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 13.7A9 9 0 0 1 10.3 3.2 9 9 0 1 0 20.8 13.7Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 4 12 0v-6m4-2v7"/></symbol>
+  </svg>
+  <a class="skip" href="#top">Skip to content</a>
+  <div id="toast" role="status"></div>
 
-  <!-- Toast notifications: script.js fills this in after a contact-form submit -->
-  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
-
-  <!-- ============ NAV ============ -->
   <header class="site-header">
     <div class="wrap header-inner">
-      <a href="#top" class="brand">Jethan<span class="brand-dot">.</span></a>
-
-      <div class="header-right">
-        <nav class="nav" id="nav">
-          <a href="#about">About</a>
-          <a href="#work">Projects</a>
-          <a href="#skills">Skills</a>
-          <a href="#contact">Contact</a>
-        </nav>
-
-        <!--
-          aria-checked is a placeholder here — script.js sets the real value
-          from the theme the inline script above already chose, the instant
-          the page loads (before the user can interact with anything).
-        -->
-        <button type="button" class="theme-toggle" id="themeToggle" role="switch" aria-checked="false"
-          aria-label="Switch to dark mode">
-          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path
-              d="M12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4">
-            </path>
-          </svg>
-          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path>
-          </svg>
-          <span class="theme-toggle-thumb" aria-hidden="true"></span>
-        </button>
-
-        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
+      <a href="#top" class="brand" aria-label="Jethan, home">
+        <svg viewBox="0 0 46 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="32" cy="9" r="6" fill="#efa33b" stroke="none"/>
+          <path d="M2 23 17 6l13 15m-5-6 4-4 14 12M10 21l7-8 5 6M3 27q5-4 10-1t10 0 10 0 10 0M8 32q3-2 6-1 5 3 10 0t10 0"/>
+        </svg>
+        Jethan<span>.</span>
+      </a>
+      <button id="navToggle" class="icon-btn" aria-label="Navigation menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span>
+      </button>
+      <nav id="nav" aria-label="Main">
+        <a href="#top" aria-current="location">Home</a>
+        <a href="#work">Projects</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode"><svg class="icon moon" aria-hidden="true"><use href="#moon"/></svg><svg class="icon sun" aria-hidden="true"><use href="#sun"/></svg></button>
+        <a class="btn btn-primary" href="#contact">Get in touch <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
       </div>
     </div>
   </header>
 
-  <main id="top">
-
-    <!-- ============ HERO ============ -->
-    <section class="hero wrap" id="hero">
-      <div class="hero-text">
-        <p class="eyebrow">Information Systems Developer &mdash; Camarines Sur, PH</p>
-        <h1 class="hero-title">
-          I build systems that keep <em>processes honest</em><br class="lb" />
-          and <em>details meaningful</em>.
-        </h1>
-        <p class="hero-sub">
-          An Information Systems developer who moves between government workflow automation,
-          gamified cultural preservation, and practical projects &mdash; from a procurement platform for the
-          Department of Agrarian Reform, a game about the town of Tinambac, to creating my own reader application.
-        </p>
+  <main id="top" tabindex="-1">
+    <section class="hero wrap" aria-labelledby="nameTitle">
+      <div>
+        <p class="availability"><span></span>Open to opportunities</p>
+        <h1 id="nameTitle">Jethan Benedict<br><em>Barcenas.</em></h1>
+        <p class="intro"><strong>Information Systems Developer</strong> building civic software, mobile apps, and games that bring local culture to life.</p>
         <div class="hero-actions">
-          <a href="#work" class="btn btn-primary">See the work</a>
-          <a href="/public/ats-cv.pdf" download="Jethan-Barcenas-CV.pdf" class="btn btn-ghost">Download CV ↓</a>
-          <!-- <a href="https://github.com/Jethan-B4" target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a> -->
+          <a href="#work" class="btn btn-primary">View projects <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="public/ats-cv.pdf" download="Jethan-Barcenas-CV.pdf" class="btn btn-ghost">Download CV <svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
         </div>
       </div>
-
-      <!-- Signature element: system status readout -->
-      <div class="status-panel" aria-label="Profile summary">
-        <div class="status-row status-head">
-          <span class="dot dot-live"></span>
-          <span>STATUS.LOG</span>
-        </div>
-        <dl class="status-list">
-          <div class="status-item">
-            <dt>name</dt>
-            <dd>Jethan Benedict M. Barcenas</dd>
-          </div>
-          <div class="status-item">
-            <dt>role</dt>
-            <dd>Information Systems Developer</dd>
-          </div>
-          <div class="status-item">
-            <dt>based_in</dt>
-            <dd>Tinambac, Camarines Sur, PH</dd>
-          </div>
-          <div class="status-item">
-            <dt>current_focus</dt>
-            <dd>Personal Projects</dd>
-          </div>
-          <div class="status-item">
-            <dt>availability</dt>
-            <dd><span class="dot dot-live small"></span> Open to opportunities</dd>
-          </div>
-        </dl>
-        <svg class="contour" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 60 Q 40 20 80 55 T 160 45 T 240 60 T 320 35 T 400 55 V80 H0 Z" fill="var(--surface-2)" />
-          <path d="M0 68 Q 50 40 100 65 T 200 60 T 300 68 T 400 62 V80 H0 Z" fill="var(--surface-3)" />
-        </svg>
-      </div>
+      <figure>
+        <picture>
+          <source media="(max-width: 880px)" srcset="public/images/coast-450.webp, public/images/coast-768.webp 2x">
+          <img src="public/images/coast-768.webp" srcset="public/images/coast-768.webp, public/images/coast.webp 2x"
+            alt="A Philippine outrigger boat off a palm-lined coast, with a volcano in the distance"
+            width="768" height="512" fetchpriority="high" decoding="async">
+        </picture>
+        <figcaption>
+          <span><svg class="icon" aria-hidden="true"><use href="#pin"/></svg> Tinambac, Camarines Sur, PH</span>
+          <span><svg class="icon" aria-hidden="true"><use href="#clock"/></svg> <time id="localTime" aria-label="Local time in the Philippines"></time></span>
+        </figcaption>
+      </figure>
     </section>
 
-    <!-- ============ ABOUT ============ -->
-    <section class="about wrap" id="about">
-      <p class="section-label">01 — About</p>
-      <div class="about-content">
-        <div class="about-photo">
-          <img src="public/pfp.jpg" alt="Jethan Benedict Barcenas" class="profile-photo" />
+    <section class="wrap section" id="work" aria-labelledby="workTitle">
+      <div class="section-head">
+        <h2 id="workTitle">Selected <em>projects</em></h2>
+        <div class="views" role="group" aria-label="Project layout">
+          <button aria-label="Grid view" title="Grid view" aria-pressed="true" data-view="grid"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg></button>
+          <button aria-label="List view" title="List view" aria-pressed="false" data-view="list"><svg class="icon" aria-hidden="true"><use href="#list"/></svg></button>
         </div>
-        <div class="about-text-content">
-          <p class="about-text">
-            I'm an Information Systems graduate from Naga College Foundation with hands-on experience
-            spanning full-stack development, database administration, and interactive design. My work
-            sits at an unusual intersection: helping a government office automate paper-heavy procurement,
-            and helping a small town turn its local culture into something playable. Both projects taught
-            me the same lesson &mdash; good software is mostly good listening, translated into structure.
-          </p>
-          <div class="about-grid">
-            <div class="about-card">
-              <p class="about-card-label">Education</p>
-              <p class="about-card-title">Bachelor of Science in Information Systems</p>
-              <p class="about-card-sub">Naga College Foundation, Inc.</p>
-            </div>
-          </div>
+      </div>
+      <div class="projects" id="projectList"></div>
+    </section>
+
+    <section class="wrap section about" id="about" aria-labelledby="aboutTitle">
+      <img src="public/images/profile-420.webp"
+        srcset="public/images/profile-216.webp 216w, public/images/profile-420.webp 420w, public/images/profile-780.webp 780w"
+        sizes="(max-width: 740px) 100px, (max-width: 880px) 25vw, (max-width: 1070px) 30vw, min(28.4vw, 390px)"
+        alt="Jethan Benedict M. Barcenas" width="420" height="560" loading="lazy" decoding="async">
+      <div>
+        <h2 id="aboutTitle">About <em>me</em></h2>
+        <p>I’m Jethan Benedict M. Barcenas, an Information Systems graduate from Tinambac, Camarines Sur. My work spans full-stack development, database administration, and interactive design.</p>
+        <p>I’ve helped a government office move procurement off paper and turned my hometown’s history into a game. Both projects taught me to listen first. These days, I’m working on personal projects, including an offline reader called Sirum.</p>
+        <div class="education">
+          <svg class="icon" aria-hidden="true"><use href="#cap"/></svg>
+          <div><strong>Bachelor of Science in Information Systems</strong><br>Naga College Foundation, Inc.</div>
         </div>
       </div>
     </section>
 
-    <!-- ============ WORK / PROJECTS ============ -->
-    <section class="work wrap" id="work">
-      <p class="section-label">02 — Projects</p>
-      <h2 class="section-title">Projects</h2>
-
-      <!-- Project cards are rendered by script.js from the PROJECTS array,
-           so you can add/edit a project by editing only the data in script.js -->
-      <div class="project-list" id="projectList"></div>
+    <section class="wrap section skills" id="skills" aria-labelledby="skillsTitle">
+      <div>
+        <h2 id="skillsTitle">Technical <em>skills</em></h2>
+        <ul class="tags" id="skillList"></ul>
+      </div>
+      <div>
+        <h2>Certifications</h2>
+        <div id="certList"></div>
+      </div>
     </section>
 
-    <!-- ============ SKILLS ============ -->
-    <section class="skills wrap" id="skills">
-      <p class="section-label">03 — Skills</p>
-      <h2 class="section-title">Skills &amp; Certifications</h2>
-
-      <div class="skills-grid">
-        <div class="skills-col">
-          <p class="skills-col-title">Technical Skills</p>
-          <!-- Edit SKILLS array in script.js to change these -->
-          <ul class="tag-list" id="skillList"></ul>
+    <section id="contact" aria-labelledby="contactTitle">
+      <div class="wrap contact-inner">
+        <div>
+          <h2 id="contactTitle">Get in <em>touch</em></h2>
+          <button class="btn btn-primary" id="emailBtn" aria-haspopup="dialog">Send a message <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></button>
         </div>
-        <div class="skills-col">
-          <p class="skills-col-title">Certifications</p>
-          <!-- Edit CERTS array in script.js to change these. Only the first
-               4 render visible; script.js hides the rest behind the
-               show-all button below (hidden here until it knows there's
-               actually more than 4 to show). -->
-          <ul class="stamp-list" id="certList"></ul>
-          <button type="button" class="cert-show-all" id="certShowAllBtn" aria-controls="certList" aria-expanded="false"
-            hidden>
-            Show all
-          </button>
+        <div class="contact-links">
+          <div><a href="mailto:barcenasbenedict@gmail.com" id="emailLink">barcenasbenedict@gmail.com</a>
+            <button id="copyEmail" class="icon-btn" aria-label="Copy email address" title="Copy email address"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button>
+          </div>
+          <a href="tel:+639708690200">+63 970 869 0200 <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+          <a href="https://github.com/Jethan-B4" target="_blank" rel="noopener">github.com/Jethan-B4 <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
         </div>
       </div>
     </section>
-
-    <!-- ============ CONTACT / FOOTER ============ -->
-    <section class="contact wrap" id="contact">
-      <!-- Wavy divider — same motif as the hero's .contour, used here to
-           introduce the compact contact block instead of a border line -->
-      <div class="section-wave" aria-hidden="true">
-        <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
-          <path d="M0 50 Q 120 10 240 45 T 480 40 T 720 55 T 960 30 T 1200 50 T 1440 35 V80 H0 Z"
-            fill="var(--surface-2)" />
-          <path d="M0 60 Q 150 35 300 58 T 600 52 T 900 62 T 1200 45 T 1440 58 V80 H0 Z" fill="var(--surface-3)" />
-        </svg>
-      </div>
-
-      <p class="section-label">04 — Contact</p>
-
-      <!-- Icon-led, not label-led: each item's old text label ("Email",
-           "Phone", "GitHub") is kept as a screen-reader-only name next to
-           its icon, with only the value shown visually. Resume/Download CV
-           removed from here — it's already in the hero actions above. -->
-      <div class="contact-compact-grid">
-        <button class="contact-icon-link" id="emailBtn" type="button">
-          <span class="contact-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-              stroke-linejoin="round">
-              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-              <path d="M3 7l9 6 9-6"></path>
-            </svg>
-          </span>
-          <span class="sr-only">Email:</span>
-          <span class="contact-icon-value">barcenasbenedict@gmail.com</span>
-        </button>
-
-        <a class="contact-icon-link" href="tel:+639708690200">
-          <span class="contact-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-              stroke-linejoin="round">
-              <path
-                d="M6.6 10.8a15.9 15.9 0 0 0 6.6 6.6l2.2-2.2a1.2 1.2 0 0 1 1.2-.3c1.2.4 2.5.6 3.8.6.7 0 1.2.5 1.2 1.2V20c0 .7-.5 1.2-1.2 1.2C10.6 21.2 2.8 13.4 2.8 3.6 2.8 2.9 3.3 2.4 4 2.4h3.3c.7 0 1.2.5 1.2 1.2 0 1.3.2 2.6.6 3.8.1.4 0 .9-.3 1.2L6.6 10.8z">
-              </path>
-            </svg>
-          </span>
-          <span class="sr-only">Phone:</span>
-          <span class="contact-icon-value">+63 970 869 0200</span>
-        </a>
-
-        <a class="contact-icon-link" href="https://github.com/Jethan-B4" target="_blank" rel="noopener">
-          <span class="contact-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-              stroke-linejoin="round">
-              <path d="M8 7L3 12l5 5"></path>
-              <path d="M16 7l5 5-5 5"></path>
-            </svg>
-          </span>
-          <span class="sr-only">GitHub:</span>
-          <span class="contact-icon-value">github.com/Jethan-B4</span>
-        </a>
-      </div>
-    </section>
-
   </main>
-
-  <!-- Contact Modal -->
-  <div id="contactModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-overlay" id="modalOverlay"></div>
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2 id="modalTitle" class="modal-title">Send a Message</h2>
-        <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-
-      <!--
-        TODO: replace YOUR_EMAIL_HERE with your real address (both here and in
-        the FORM_ENDPOINT constant in script.js). FormSubmit.co requires no
-        signup — your first real submission triggers a one-time confirmation
-        email you click to activate the address. See the chat reply for
-        alternatives if you'd rather not use FormSubmit.
-
-        The action/method below are a no-JS fallback only (FormSubmit redirects
-        to a plain thank-you page in that case). With JS enabled, script.js
-        intercepts the submit and posts to the AJAX endpoint instead so it can
-        show the success/failed/error toast.
-      -->
-      <form id="contactForm" class="contact-form" action="https://formsubmit.co/93cc9484fd303ab92acc509fe96cbd46"
-        method="POST">
-        <div class="form-group">
-          <label for="name" class="form-label">Name</label>
-          <input type="text" id="name" name="name" class="form-input" required placeholder="Your name">
-        </div>
-
-        <div class="form-group">
-          <label for="email" class="form-label">Email</label>
-          <input type="email" id="email" name="email" class="form-input" required placeholder="your.email@example.com">
-        </div>
-
-        <div class="form-group">
-          <label for="subject" class="form-label">Subject</label>
-          <input type="text" id="subject" name="subject" class="form-input" required
-            placeholder="Subject of your message">
-        </div>
-
-        <div class="form-group">
-          <label for="message" class="form-label">Message</label>
-          <textarea id="message" name="message" class="form-textarea" required placeholder="Your message here..."
-            rows="5"></textarea>
-        </div>
-
-        <!-- FormSubmit.co config fields: https://formsubmit.co/documentation -->
-        <input type="hidden" name="_subject" value="New message from portfolio contact form">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <!--
-          Where FormSubmit sends the visitor after a plain (non-AJAX) POST —
-          used on file:// pages and as a fallback if fetch() fails elsewhere.
-          script.js overwrites this with the real current URL + ?sent=true
-          on page load; the empty value here is just a placeholder so the
-          field still exists for visitors with JavaScript disabled.
-        -->
-        <input type="hidden" name="_next" value="">
-        <!-- Honeypot: left blank by humans, filled in by most spam bots -->
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-
-        <div class="form-group form-consent">
-          <label class="form-checkbox-label" for="agreeTerms">
-            <input type="checkbox" id="agreeTerms" name="agreeTerms" class="form-checkbox" required>
-            <span>
-              I agree that the information I submit here goes directly to Jethan's
-              personal email and is seen only by him — used solely to connect with
-              people interested in his work or in potential employment opportunities.
-            </span>
-          </label>
-        </div>
-
-        <div class="form-actions">
-          <button type="submit" class="btn btn-primary">Send Message</button>
-          <button type="button" class="btn btn-ghost" id="modalCancel">Cancel</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <p>© <span id="year"></span> Jethan Benedict M. Barcenas.</p>
-      <p class="footer-note">Built with plain HTML, CSS &amp; JS.</p>
-    </div>
+  <footer class="wrap">
+    <p>© <span id="year"></span> Jethan Benedict M. Barcenas</p>
+    <a href="#top">Back to top <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
   </footer>
 
-  <script src="script.js"></script>
-</body>
+  <dialog id="projectModal" aria-labelledby="projectTitle">
+    <button class="icon-btn modal-close" data-close aria-label="Close project"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <div id="projectDetail" aria-live="polite"></div>
+    <div class="project-actions">
+      <button data-close>Close</button>
+      <button id="nextProject">Next project <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+  </dialog>
 
+  <dialog id="contactModal" aria-labelledby="modalTitle">
+    <button class="icon-btn modal-close" data-close aria-label="Close form"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <h2 id="modalTitle">Send a message</h2>
+    <form id="contactForm" class="contact-form" action="https://formsubmit.co/93cc9484fd303ab92acc509fe96cbd46"
+      method="POST">
+      <div class="form-group">
+        <label for="name" class="form-label">Name</label>
+        <input type="text" id="name" autocomplete="name" autofocus name="name" class="form-input" required placeholder="Your name">
+      </div>
+
+      <div class="form-group">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" id="email" autocomplete="email" name="email" class="form-input" required placeholder="your.email@example.com">
+      </div>
+
+      <div class="form-group">
+        <label for="subject" class="form-label">Subject</label>
+        <input type="text" id="subject" name="subject" class="form-input" required
+          placeholder="Subject of your message">
+      </div>
+
+      <div class="form-group">
+        <label for="message" class="form-label">Message</label>
+        <textarea id="message" name="message" class="form-textarea" required placeholder="Your message here..."
+          rows="4"></textarea>
+      </div>
+
+      <!-- FormSubmit.co config fields: https://formsubmit.co/documentation -->
+      <input type="hidden" name="_subject" value="New message from portfolio contact form">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="">
+      <!-- Honeypot: left blank by humans, filled in by most spam bots -->
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+      <div class="form-group form-consent">
+        <label class="form-checkbox-label" for="agreeTerms">
+          <input type="checkbox" id="agreeTerms" name="agreeTerms" class="form-checkbox" required>
+          <span>
+            I agree to send these details to Jethan via FormSubmit so he can respond to my message.
+          </span>
+        </label>
+      </div>
+
+      <p id="formError" role="alert"></p>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Send message</button>
+        <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+</body>
 </html>

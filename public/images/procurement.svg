@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" font-family="Arial, sans-serif" fill="#193e32">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#c4dfc6"/><stop offset="1" stop-color="#77ae93"/>
+    </linearGradient>
+    <linearGradient id="area" x2="0" y2="1">
+      <stop stop-color="#8ccead"/><stop offset="1" stop-color="#eaf8ed"/>
+    </linearGradient>
+    <pattern id="pattern" width="480" height="480" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
+      <path d="M0 0V480M24 0V480M48 0V480M72 0V480M96 0V480M120 0V480M144 0V480M168 0V480M192 0V480M216 0V480M240 0V480M264 0V480M288 0V480M312 0V480M336 0V480M360 0V480M384 0V480M408 0V480M432 0V480M456 0V480" stroke="white" stroke-width="2" opacity=".19"/>
+    </pattern>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="15" stdDeviation="22" flood-color="#153328" flood-opacity=".32"/>
+    </filter>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1000v500H0z"/>
+  <path fill="url(#pattern)" d="M0 0h1000v500H0z"/>
+  <rect x="94" y="65" width="812" height="520" rx="18" fill="#f5f8f7" filter="url(#shadow)"/>
+  <path fill="#124532" d="M94 83q0-18 18-18h155v455H94z"/>
+  <path fill="#ffcf60" d="M113 96h27l-13 9zM126 107l-14-8q0 15 14 17zM128 107l14-8q0 15-14 17z"/>
+  <text x="149" y="112" fill="white" font-weight="bold" font-size="18">DAR–PMAS</text>
+  <rect x="106" y="143" width="149" height="35" rx="7" fill="#327458"/>
+  <g fill="#fff" font-size="13">
+    <text x="146" y="165" font-weight="bold">Dashboard</text>
+    <text x="146" y="208">Requests</text><text x="146" y="251">Procurement</text>
+    <text x="146" y="294">Suppliers</text><text x="146" y="337">Reports</text>
+    <path stroke="white" stroke-width="1.5" fill="none" d="M120 154h13v13h-13zm6 0v13m-6-7h13m-13 36h12v15h-12zm3 4h6m-6 4h6m-10 36h6l2 3h7v10h-15zm0 55v-10h15v10zm3 0v-6m5 6v-6m-7 49v-7m6 7v-14m6 14v-10"/>
+  </g>
+  <text x="295" y="118" font-size="30" font-weight="bold">Dashboard</text>
+  <circle cx="857" cy="106" r="19" fill="#ddece1"/>
+  <text x="848" y="111" font-size="13" font-weight="bold">JB</text>
+  <text x="776" y="111" font-size="14">Admin</text>
+  <g fill="white" stroke="#e1e9e4">
+    <rect x="295" y="147" width="182" height="102" rx="10"/>
+    <rect x="493" y="147" width="182" height="102" rx="10"/>
+    <rect x="691" y="147" width="186" height="102" rx="10"/>
+    <rect x="295" y="266" width="352" height="270" rx="10"/>
+    <rect x="662" y="266" width="215" height="270" rx="10"/>
+  </g>
+  <g font-size="15" fill="#53615c">
+    <text x="315" y="179">Total requests</text>
+    <text x="513" y="179">Pending review</text>
+    <text x="711" y="179">Approved</text>
+  </g>
+  <g font-size="32" font-weight="bold">
+    <text x="315" y="226">128</text><text x="513" y="226">24</text><text x="711" y="226">104</text>
+  </g>
+  <g fill="none" stroke-width="3" stroke-linecap="round">
+    <path d="m390 224 16-11 13 5 16-16 20 3" stroke="#2a9168"/>
+    <path d="m588 220 17-12 17 13 14-9 18-7" stroke="#eaaa37"/>
+    <path d="m787 222 12-14 16 6 13-12 12 6 14-9" stroke="#2a9168"/>
+  </g>
+  <g font-size="16" font-weight="bold">
+    <text x="315" y="300">Procurement activity</text><text x="681" y="300">Request status</text>
+  </g>
+  <path stroke="#e1e9e4" d="M320 337h303M320 372h303M320 407h303M320 442h303"/>
+  <path fill="url(#area)" d="M320 424Q346 397 363 402T410 383T461 384T534 357T581 360L623 326V464H320Z"/>
+  <path stroke="#2d936a" stroke-width="4" fill="none" d="M320 424Q346 397 363 402T410 383T461 384T534 357T581 360L623 326"/>
+  <circle cx="770" cy="403" r="61" stroke="#eab658" stroke-width="24" fill="none"/>
+  <circle cx="770" cy="403" r="61" stroke="#31865e" stroke-width="24" fill="none" stroke-dasharray="312 75" transform="rotate(-90 770 403)"/>
+  <text x="744" y="413" font-weight="bold" font-size="30">81%</text>
+</svg>
